@@ -1,0 +1,5 @@
+pip install dvc
+pip install pandas==2.3.2
+pip install Pillow ==11.3.0
+pip install scikit-learn ==1.7.2
+pip install torch torchvision torchaudio
