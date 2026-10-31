@@ -1,0 +1,13 @@
+.git
+.dvc/cache
+.dvc/tmp
+data/
+evaluation/
+tests/
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.venv
+venv
+.github

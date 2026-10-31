@@ -1,0 +1,23 @@
+# Tool configuration only - the project is run from the repository root, not installed.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["data", "models", "evaluation"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B008"]  # FastAPI's File(...) default is idiomatic
+
+[tool.ruff.lint.per-file-ignores]
+"src/deployment/app.py" = ["E501"]  # inline HTML/CSS/JS page
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]

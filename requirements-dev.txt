@@ -1,0 +1,7 @@
+-r requirements.txt
+# Testing and linting
+pytest>=7.4
+httpx>=0.25
+ruff>=0.4
+# Data versioning (pulls data/raw from the S3 remote). Optional for running the tests.
+# dvc[s3]>=3.0

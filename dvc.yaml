@@ -1,0 +1,60 @@
+# Reproducible pipeline: `dvc repro` runs only the stages whose inputs changed.
+# `dvc metrics show` / `dvc plots show` compare results across experiments.
+stages:
+  prepare:
+    cmd: python prepare_data.py
+    deps:
+      - prepare_data.py
+      - src/data_preprocessing/dataset.py
+      - data/raw
+    params:
+      - configs/config.yaml:
+          - data
+    outs:
+      - data/processed
+
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - src/data_preprocessing
+      - src/models
+      - src/training
+      - data/processed
+    params:
+      - configs/config.yaml:
+          - seed
+          - training
+          - model
+          - transforms
+    outs:
+      - models/best_model.pth
+    metrics:
+      - models/train_metrics.json:
+          cache: false
+    plots:
+      - models/history.csv:
+          x: epoch
+          cache: false
+      - models/training_history.png:
+          cache: false
+
+  evaluate:
+    cmd: python evaluation.py
+    deps:
+      - evaluation.py
+      - src/evaluation
+      - src/models
+      - models/best_model.pth
+      - data/processed
+    outs:
+      - evaluation/classification_report.txt:
+          cache: false
+    metrics:
+      - evaluation/metrics.json:
+          cache: false
+    plots:
+      - evaluation/confusion_matrix.png:
+          cache: false
+      - evaluation/roc_curves.png:
+          cache: false

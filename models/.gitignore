@@ -1,0 +1,3 @@
+# Model checkpoints are large binaries: track them with DVC (`dvc repro` / `dvc push`), not git.
+*.pth
+*.pt
